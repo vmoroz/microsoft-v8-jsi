@@ -14,7 +14,7 @@ image to produce the VM image the build agents run on.
 
 Both Windows definitions request one toolchain — **Visual Studio 2026 Enterprise + Clang,
 Windows SDK 28000 (with 26100 and 22621 retained), Node.js 24, Python 3.13 in the Azure Pipelines tool cache,
-the latest Python on `PATH`, a native Python 3.14 off `PATH`, and .NET 10** —
+the latest Python on `PATH`, a native Python 3.14 off `PATH`, .NET 10, and NuGet on `PATH`** —
 so x64, x86, and ARM64 all build and test with the same tools once the images
 are rebuilt. The two JSONs are intentionally kept as close to
 identical as possible; they differ only where the architecture forces it (see
@@ -131,6 +131,7 @@ come before the artifacts that depend on them.
 | `windows-visualstudio-bootstrapper` | VS 2026 Enterprise + the workload above |
 | `windows-install-public-rust-toolchain` | Public Rust `stable` (`minimal` profile) through rustup into `%SystemDrive%\Rust`, with the x64, x86, ARM64 and ARM64EC standard libraries; see [Rust note](#rust) |
 | `Windows-NodeJS` | Node.js `24.x` (`UseARM` selects the architecture) |
+| `windows-nuget-cli` | Latest signature-verified `nuget.exe` in `%ProgramFiles%\NuGet`, added to the machine `PATH` |
 | `windows-1es-starter-install-python` | Latest Python `3.13.*` x64 build in the Azure Pipelines tool cache; see [Python note](#python) |
 | `windows-1es-starter-install-python` (`3.14.*`) | **x64 only** — latest Python `3.14.*` x64 build in the tool cache, the build scripts' fallback; see [Python note](#python) |
 | `windows-install-python` | Latest native python.org build on `PATH`; see [Python note](#python) |
